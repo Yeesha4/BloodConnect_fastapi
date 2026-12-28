@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h1>Find donors</h1>
+<form method="get" class="filters">
+<select name="blood_group" aria-label="Blood group"><option value="">Any group</option>{% for g in groups %}<option {% if f.blood_group == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select>
+<input name="city" placeholder="City" value="{{ f.city }}"><input name="locality" placeholder="Locality" value="{{ f.locality }}">
+<input name="pin_code" placeholder="PIN code" value="{{ f.pin_code }}"><button>Search</button></form>
+<div class="scroll"><table><tr><th>Name<th>Group<th>Age<th>Locality<th>City<th>PIN<th>Status<th>Last donation</tr>
+{% for d in donors %}<tr><td>{{ d.user.full_name }}<td>{{ d.blood_group }}<td>{{ d.age }}<td>{{ d.locality }}<td>{{ d.city }}<td>{{ d.pin_code }}<td>Verified, available<td>{{ d.last_donation_date or "None" }}</tr>
+{% else %}<tr><td colspan="8">No eligible donors match. Try fewer filters.</tr>{% endfor %}</table></div>{% endblock %}

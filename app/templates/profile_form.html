@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block content %}
+<h1>{{ "Register as " ~ role if register else "Edit profile" }}</h1>
+<form method="post" class="card">{% include "csrf.html" %}
+<label>Full name <input name="full_name" value="{{ data.get('full_name', '') }}" required></label>
+{% if register %}<label>Email <input type="email" name="email" value="{{ data.get('email', '') }}" required></label>
+<label>Password <input type="password" name="password" minlength="8" maxlength="128" required></label>{% endif %}
+<label>Phone <input name="phone" value="{{ data.get('phone', '') }}" required></label>
+{% if role == "donor" %}
+<label>Blood group <select name="blood_group">{% for g in groups %}<option {% if data.get('blood_group') == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></label>
+<label>Age <input type="number" name="age" min="18" max="65" value="{{ data.get('age', '') }}" required></label>
+<label>Last donation date (leave empty if never) <input type="date" name="last_donation_date" max="{{ today }}" value="{{ data.get('last_donation_date') or '' }}"></label>
+{% endif %}
+<label>City <input name="city" value="{{ data.get('city', '') }}" required></label>
+<label>Locality <input name="locality" value="{{ data.get('locality', '') }}" required></label>
+<label>PIN code <input name="pin_code" pattern="\d{6}" value="{{ data.get('pin_code', '') }}" required></label>
+<button>{{ "Create account" if register else "Save changes" }}</button></form>{% endblock %}

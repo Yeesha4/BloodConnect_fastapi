@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}<h1>{{ user.full_name }} <span class="badge">{{ p.blood_group }}</span></h1>
+<div class="card"><p>Verification: <b>{{ p.verification }}</b></p>
+<p>Availability: <b>{{ "Available" if p.is_available else "Unavailable" }}</b></p>
+<p>Donation gap: <b>{{ "Met" if eligible else "Not yet met" }}</b></p>
+<p>Age {{ p.age }}, {{ p.locality }}, {{ p.city }} {{ p.pin_code }}</p>
+<p>Last donation: {{ p.last_donation_date or "None recorded" }}</p>
+<a href="/donor/profile/edit">Edit profile</a>
+<form method="post" action="/donor/availability">{% include "csrf.html" %}
+<input type="hidden" name="available" value="{{ 'no' if p.is_available else 'yes' }}">
+<button>Mark me {{ "unavailable" if p.is_available else "available" }}</button></form></div>
+<h2>Verification document</h2>
+<form method="post" action="/donor/document" enctype="multipart/form-data" class="card">{% include "csrf.html" %}
+<input type="file" name="document" accept=".pdf,.png,.jpg,.jpeg" required><button>Upload document</button>
+{% if p.document %}<a href="/documents/{{ p.id }}">Download current document</a>{% endif %}</form>{% endblock %}

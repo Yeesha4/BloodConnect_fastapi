@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h1>{{ r.blood_group }} blood, {{ r.units_required }} unit(s)</h1>
+<div class="card"><p>{{ r.hospital_name }}, {{ r.location }}</p><p>Needed by {{ r.required_date }}. Status: <b>{{ r.status }}</b></p><p>{{ r.description }}</p>
+{% if manager or (mine and mine.status == "Accepted") %}<p>Contact: {{ r.recipient.full_name }}, {{ r.recipient.phone }}</p>{% endif %}
+{% if mine %}<p>Your response: <b>{{ mine.status }}</b></p>{% endif %}
+{% if allowed %}<form method="post" action="/requests/{{ r.id }}/respond">{% include "csrf.html" %}<button>I can help</button></form>{% endif %}</div>
+{% if manager %}<h2>Donor responses</h2>{% for x in r.responses %}<div class="card">{{ x.donor.full_name }}, {{ x.donor.phone }}: <b>{{ x.status }}</b>
+{% if r.status == "Open" %}<form method="post" action="/responses/{{ x.id }}">{% include "csrf.html" %}<button name="status" value="Accepted">Accept</button> <button name="status" value="Declined">Decline</button></form>{% endif %}</div>
+{% else %}<p>No responses yet.</p>{% endfor %}
+{% if r.status == "Open" %}<form method="post" action="/requests/{{ r.id }}/status">{% include "csrf.html" %}<button name="status" value="Fulfilled">Mark fulfilled</button> <button name="status" value="Closed">Close request</button></form>{% endif %}{% endif %}{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block content %}<h1>Blood requests</h1>
+{% if user.role != "donor" %}<form method="get" class="filters"><select name="status" aria-label="Status"><option value="">All statuses</option>{% for s in ["Open","Fulfilled","Closed"] %}<option {% if status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button>Filter</button></form>{% endif %}
+{% for r in items %}<div class="card"><b class="badge">{{ r.blood_group }}</b> <a href="/requests/{{ r.id }}">{{ r.units_required }} unit(s) at {{ r.hospital_name }}</a><p>{{ r.location }}, needed {{ r.required_date }}. {{ r.status }}</p></div>
+{% else %}<p>No requests to show.</p>{% endfor %}
+{% if user.role == "donor" %}<h2>My responses</h2>{% for x in mine %}<p><a href="/requests/{{ x.request_id }}">{{ x.request.hospital_name }}</a>: {{ x.status }} (request {{ x.request.status }})</p>{% else %}<p>You have not responded yet.</p>{% endfor %}{% endif %}{% endblock %}

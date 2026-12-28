@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h1>Admin dashboard</h1><div class="stats">
+{% for name, value in stats.items() %}<div class="card"><strong>{{ value }}</strong><br>{{ name }}</div>{% endfor %}</div>{% endblock %}

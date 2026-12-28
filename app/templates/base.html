@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BloodConnect</title><link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<nav><a class="brand" href="/">BloodConnect</a>
+{% if not user %}<a href="/login">Log in</a><a href="/register/donor">Become a donor</a><a href="/register/recipient">Need blood</a>
+{% else %}
+ {% if user.role == "donor" %}<a href="/donor/profile">My profile</a><a href="/requests">Requests</a>
+ {% elif user.role == "recipient" %}<a href="/requests">My requests</a><a href="/requests/new">New request</a><a href="/donors/search">Find donors</a><a href="/recipient/profile">Profile</a>
+ {% else %}<a href="/admin">Dashboard</a><a href="/admin/donors">Donors</a><a href="/admin/users">Users</a><a href="/requests">Requests</a>{% endif %}
+ <form method="post" action="/logout">{% include "csrf.html" %}<button>Log out</button></form>
+{% endif %}</nav>
+<main>{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}{% block content %}{% endblock %}</main>
+<footer>Final donation eligibility is decided by medical screening.</footer>
+</body></html>

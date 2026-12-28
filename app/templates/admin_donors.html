@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}<h1>Donor verification</h1>
+<form method="get" class="filters"><select name="verification" aria-label="Verification"><option value="">All</option><option>Pending</option><option>Verified</option><option>Rejected</option></select><button>Filter</button></form>
+{% for d in donors %}<div class="card"><b>{{ d.user.full_name }}</b> ({{ d.blood_group }}, age {{ d.age }}), {{ d.locality }}, {{ d.city }}. {{ d.user.phone }}. <b>{{ d.verification }}</b>
+{% if d.document %}<a href="/documents/{{ d.id }}">View document</a>{% endif %}
+<form method="post" action="/admin/donors/{{ d.id }}/verify">{% include "csrf.html" %}<button name="decision" value="Verified">Verify</button> <button name="decision" value="Rejected">Reject</button></form></div>
+{% else %}<p>No donors found.</p>{% endfor %}{% endblock %}

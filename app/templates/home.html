@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Find a blood donor near you</h1>
+<p>Register as a donor, or post a request and search verified donors by blood group and locality.</p>
+<p class="groups">{% for g in groups %}<span>{{ g }}</span>{% endfor %}</p>
+<p><a class="button" href="/register/donor">Become a donor</a> <a href="/register/recipient">Request blood</a></p>
+{% endblock %}

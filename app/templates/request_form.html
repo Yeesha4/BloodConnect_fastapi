@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<h1>New blood request</h1>
+<form method="post" class="card">{% include "csrf.html" %}
+<label>Blood group <select name="blood_group">{% for g in groups %}<option {% if data.get('blood_group') == g %}selected{% endif %}>{{ g }}</option>{% endfor %}</select></label>
+<label>Units <input type="number" name="units_required" min="1" max="20" value="{{ data.get('units_required', 1) }}" required></label>
+<label>Hospital <input name="hospital_name" value="{{ data.get('hospital_name', '') }}" required></label>
+<label>Hospital location <input name="location" value="{{ data.get('location', '') }}" required></label>
+<label>Required date <input type="date" name="required_date" min="{{ today }}" value="{{ data.get('required_date', '') }}" required></label>
+<label>Description <textarea name="description" maxlength="500">{{ data.get('description', '') }}</textarea></label>
+<button>Create request</button></form>{% endblock %}
